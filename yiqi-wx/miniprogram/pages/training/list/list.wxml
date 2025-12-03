@@ -1,0 +1,42 @@
+<view class="training-list-container">
+  <!-- 培训列表 -->
+  <view class="training-content">
+    <view 
+      class="training-item" 
+      wx:for="{{trainings}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <image wx:if="{{item.imageUrl}}" class="training-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="training-img-placeholder">📚</view>
+      <view class="training-detail">
+        <text class="training-name">{{item.title}}</text>
+        <text class="training-info">讲师: {{item.trainer || item.instructor}}</text>
+        <text class="training-info">日期: {{item.trainingDate}}</text>
+        <view class="training-bottom">
+          <text class="training-status status-{{item.status}}">
+            {{item.status === 'UPCOMING' ? '即将开始' : 
+              item.status === 'ONGOING' ? '进行中' : 
+              item.status === 'COMPLETED' ? '已结束' : 
+              item.status === 'CANCELLED' ? '已取消' : '未知'}}
+          </text>
+          <text class="training-people">{{item.enrolledCount || 0}}/{{item.capacity || 0}}人</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && trainings.length === 0}}">
+      <text class="empty-text">暂无培训课程</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<!-- AI智能助手悬浮球 -->
+<ai-assistant></ai-assistant>

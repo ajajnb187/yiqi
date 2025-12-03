@@ -1,0 +1,74 @@
+<view class="chat-dialog" wx:if="{{show}}">
+  <view class="mask" bindtap="onClose"></view>
+  <view class="dialog-container">
+    <!-- 头部 -->
+    <view class="dialog-header">
+      <text class="header-title">在线咨询</text>
+      <view class="close-btn" bindtap="onClose">✕</view>
+    </view>
+
+    <!-- 消息列表 -->
+    <scroll-view 
+      class="message-list" 
+      scroll-y
+      scroll-into-view="{{scrollId}}"
+      scroll-with-animation
+    >
+      <view wx:if="{{messages.length === 0}}" class="empty-message">
+        <text>暂无消息，开始聊天吧</text>
+      </view>
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id"
+        id="msg-{{item.id}}"
+        class="message-item {{item.isMine ? 'is-mine' : ''}}"
+      >
+        <!-- 头像 -->
+        <view class="avatar {{item.senderType === 'ADMIN' ? 'admin-avatar' : 'user-avatar'}}">
+          <text>{{item.senderType === 'ADMIN' ? '客' : '我'}}</text>
+        </view>
+
+        <!-- 消息内容 -->
+        <view class="message-wrapper">
+          <!-- 发送者和时间 -->
+          <view class="message-header" wx:if="{{!item.isMine}}">
+            <text class="sender-name">{{item.senderType === 'ADMIN' ? '客服' : '用户'}}</text>
+            <text class="send-time">{{item.time}}</text>
+          </view>
+
+          <!-- 消息气泡 -->
+          <view class="message-bubble">
+            <text class="bubble-content">{{item.content}}</text>
+          </view>
+
+          <!-- 我的消息时间 -->
+          <view class="message-header" wx:if="{{item.isMine}}">
+            <text class="send-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 输入区域 -->
+    <view class="input-area">
+      <view class="connection-status {{wsConnected ? 'connected' : ''}}">
+        <text>{{wsConnected ? '●' : '○'}} {{wsConnected ? '已连接' : '未连接'}}</text>
+      </view>
+      <textarea
+        class="input-text"
+        placeholder="请输入您的问题..."
+        value="{{inputMessage}}"
+        bindinput="onInput"
+        maxlength="500"
+        auto-height
+      />
+      <button 
+        class="send-btn" 
+        bindtap="onSend"
+        disabled="{{!inputMessage || !wsConnected}}"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+</view>

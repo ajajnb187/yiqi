@@ -1,0 +1,268 @@
+.page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 搜索框 */
+.search {
+  margin: 20rpx;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.search-text {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 快捷功能 */
+.menu {
+  display: flex;
+  background: #fff;
+  padding: 30rpx 0;
+  margin: 0 20rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.menu-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 24rpx;
+  color: #333;
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.menu-icon.blue { background: #e6f7ff; }
+.menu-icon.green { background: #f6ffed; }
+.menu-icon.orange { background: #fff7e6; }
+.menu-icon.red { background: #fff1f0; }
+
+/* 主内容 */
+.main {
+  height: calc(100vh - 280rpx);
+}
+
+/* 区块 */
+.block {
+  background: #fff;
+  margin: 0 20rpx 20rpx;
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.more {
+  font-size: 26rpx;
+  font-weight: normal;
+  color: #1890ff;
+}
+
+/* 设备列表 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.item {
+  display: flex;
+  background: #fafafa;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.item-img {
+  width: 160rpx;
+  height: 120rpx;
+  background: #e8e8e8;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  padding: 12rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin: 4rpx 0;
+}
+
+.item-tags {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+
+.tag-green {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.tag-gray {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.item-location {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 通知列表 */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.notice-item:last-child {
+  border-bottom: none;
+}
+
+.notice-title {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.notice-date {
+  font-size: 24rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+/* 培训课程列表 */
+.training-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.training-item {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  border-left: 4rpx solid #1890ff;
+}
+
+.training-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.training-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12rpx;
+}
+
+.training-status {
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.status-ongoing {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.status-upcoming {
+  background: #fff7e6;
+  color: #fa8c16;
+}
+
+.training-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.training-time,
+.training-location {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.training-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.training-count {
+  font-size: 24rpx;
+  color: #999;
+}

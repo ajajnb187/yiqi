@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/equipment/list/list",
+    "pages/equipment/detail/detail",
+    "pages/reservation/list/list",
+    "pages/reservation/detail/detail",
+    "pages/training/list/list",
+    "pages/training/detail/detail",
+    "pages/training/my-enrollments/my-enrollments",
+    "pages/notice/list/list",
+    "pages/notice/detail/detail",
+    "pages/help/list/list",
+    "pages/help/detail/detail",
+    "pages/favorite/list/list",
+    "pages/consultation/list/list",
+    "pages/chat/list/list",
+    "pages/chat/detail/detail",
+    "pages/feedback/submit/submit",
+    "pages/profile/profile",
+    "pages/profile/edit/edit",
+    "pages/profile/password/password"
+  ],
+  "usingComponents": {
+    "ai-assistant": "/components/ai-assistant/ai-assistant"
+  },
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "梧州学院大型仪器共享平台",
+    "navigationBarBackgroundColor": "#1890ff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/equipment/list/list",
+        "text": "设备",
+        "iconPath": "assets/icons/equipment.png",
+        "selectedIconPath": "assets/icons/equipment-active.png"
+      },
+      {
+        "pagePath": "pages/training/list/list",
+        "text": "培训",
+        "iconPath": "assets/icons/training.png",
+        "selectedIconPath": "assets/icons/training-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

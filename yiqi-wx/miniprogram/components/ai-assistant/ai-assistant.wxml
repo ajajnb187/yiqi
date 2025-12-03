@@ -1,0 +1,208 @@
+<!-- AI助手 -->
+<view class="ai-container">
+  <!-- 悬浮按钮 -->
+  <movable-area class="float-area">
+    <movable-view 
+      class="float-btn {{isDialogShow ? 'hide' : ''}}"
+      direction="all"
+      x="{{btnX}}"
+      y="{{btnY}}"
+      bindtap="openDialog"
+    >
+      <view class="btn-bg">
+        <image src="/assets/icons/ai-robot.png" class="btn-icon"></image>
+      </view>
+    </movable-view>
+  </movable-area>
+
+  <!-- 遮罩 -->
+  <view class="mask {{isDialogShow ? 'show' : ''}}" bindtap="closeDialog"></view>
+
+  <!-- 对话窗口 -->
+  <view class="dialog {{isDialogShow ? 'show' : ''}}" catchtouchmove="stopMove">
+    <!-- 头部 -->
+    <view class="dialog-header">
+      <view class="header-left">
+        <text class="header-title">AI智能助手</text>
+      </view>
+      <view class="header-right">
+        <text class="close-btn" bindtap="closeDialog">×</text>
+      </view>
+    </view>
+
+    <!-- 功能标签 -->
+    <view class="mode-tabs">
+      <view 
+        class="mode-tab {{currentMode === 'chat' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="chat"
+      >
+        <text class="tab-icon">💬</text>
+        <text class="tab-text">智能对话</text>
+      </view>
+      <view 
+        class="mode-tab {{currentMode === 'recommend' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="recommend"
+      >
+        <text class="tab-icon">✨</text>
+        <text class="tab-text">设备推荐</text>
+      </view>
+      <view 
+        class="mode-tab {{currentMode === 'conflict' ? 'active' : ''}}"
+        bindtap="switchMode"
+        data-mode="conflict"
+      >
+        <text class="tab-icon">📅</text>
+        <text class="tab-text">预约检测</text>
+      </view>
+    </view>
+
+    <!-- 对话内容区域 -->
+    <scroll-view 
+      class="dialog-content" 
+      scroll-y 
+      scroll-into-view="{{scrollToView}}"
+      scroll-with-animation
+    >
+      <!-- 智能对话模式 -->
+      <view wx:if="{{currentMode === 'chat'}}" class="chat-container">
+        <view wx:if="{{messages.length === 0}}" class="empty-tips">
+          <image src="/assets/icons/ai-robot.png" class="empty-icon"></image>
+          <text class="empty-text">你好！我是AI智能助手</text>
+          <text class="empty-desc">我可以帮你查询设备、分析数据、解答问题</text>
+        </view>
+        
+        <view wx:for="{{messages}}" wx:key="id" id="msg-{{index}}" class="message-item">
+          <view class="message {{item.role === 'user' ? 'user-message' : 'ai-message'}}">
+            <view class="message-avatar">
+              <image 
+                src="{{item.role === 'user' ? '/assets/icons/profile.png' : '/assets/icons/ai-robot.png'}}"
+                class="avatar-img"
+              ></image>
+            </view>
+            <view class="message-content">
+              <text class="message-text">{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{isLoading}}" id="msg-loading" class="message-item">
+          <view class="message ai-message">
+            <view class="message-avatar">
+              <image src="/assets/icons/ai-robot.png" class="avatar-img"></image>
+            </view>
+            <view class="message-content loading">
+              <view class="loading-dots">
+                <view class="dot"></view>
+                <view class="dot"></view>
+                <view class="dot"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 设备推荐模式 -->
+      <view wx:if="{{currentMode === 'recommend'}}" class="recommend-container">
+        <view class="form-section">
+          <view class="form-label">描述您的需求</view>
+          <textarea 
+            class="form-textarea"
+            placeholder="例如：我需要做材料表面分析，需要高分辨率..."
+            value="{{recommendInput}}"
+            bindinput="onRecommendInput"
+            maxlength="500"
+            auto-height
+          ></textarea>
+          <view class="textarea-counter">{{recommendInput.length}}/500</view>
+        </view>
+
+        <view wx:if="{{recommendResult}}" class="result-box">
+          <view class="result-title">推荐结果</view>
+          <text class="result-content">{{recommendResult}}</text>
+        </view>
+      </view>
+
+      <!-- 预约冲突检测模式 -->
+      <view wx:if="{{currentMode === 'conflict'}}" class="conflict-container">
+        <view class="form-section">
+          <view class="form-label">选择设备</view>
+          <picker 
+            mode="selector" 
+            range="{{equipmentList}}"
+            range-key="equipmentName"
+            value="{{equipmentIndex}}"
+            bindchange="onEquipmentChange"
+          >
+            <view class="picker-input">
+              {{equipmentIndex >= 0 ? equipmentList[equipmentIndex].equipmentName : '请选择设备'}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-section">
+          <view class="form-label">开始时间</view>
+          <picker 
+            mode="multiSelector" 
+            range="{{dateTimeRange}}"
+            value="{{startTimeIndex}}"
+            bindchange="onStartTimeChange"
+          >
+            <view class="picker-input">{{conflictForm.startTime || '请选择开始时间'}}</view>
+          </picker>
+        </view>
+
+        <view class="form-section">
+          <view class="form-label">结束时间</view>
+          <picker 
+            mode="multiSelector" 
+            range="{{dateTimeRange}}"
+            value="{{endTimeIndex}}"
+            bindchange="onEndTimeChange"
+          >
+            <view class="picker-input">{{conflictForm.endTime || '请选择结束时间'}}</view>
+          </picker>
+        </view>
+
+        <view wx:if="{{conflictResult}}" class="result-box">
+          <view class="result-title">检测结果</view>
+          <text class="result-content">{{conflictResult}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 对话输入区域 -->
+    <view class="dialog-footer">
+      <view wx:if="{{currentMode === 'chat'}}" class="chat-input-area">
+        <input 
+          class="chat-input"
+          placeholder="输入消息..."
+          value="{{inputMessage}}"
+          bindinput="onInput"
+          confirm-type="send"
+          bindconfirm="sendMessage"
+        />
+        <button 
+          class="send-button" 
+          bindtap="sendMessage"
+          disabled="{{isLoading || !inputMessage}}"
+        >
+          发送
+        </button>
+      </view>
+
+      <view wx:else class="action-buttons">
+        <button 
+          class="action-button primary" 
+          bindtap="handleSubmit"
+          disabled="{{isLoading}}"
+        >
+          {{isLoading ? '处理中...' : currentMode === 'recommend' ? '获取推荐' : '检测冲突'}}
+        </button>
+        <button class="action-button" bindtap="clearInput">清空</button>
+      </view>
+    </view>
+  </view>
+
+</view>

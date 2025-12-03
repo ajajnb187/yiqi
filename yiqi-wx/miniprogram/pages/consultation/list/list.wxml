@@ -1,0 +1,30 @@
+<view class="consultation-list-container">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view 
+    class="session-item" 
+    wx:for="{{sessions}}" 
+    wx:key="sessionId"
+    data-equipmentid="{{item.equipmentId}}"
+    bindtap="goToChat"
+  >
+    <view class="session-header">
+      <text class="equipment-name">{{item.equipmentName || '设备咨询'}}</text>
+      <text class="session-time">{{item.lastMessageTime || item.createTime}}</text>
+    </view>
+    <view class="session-body">
+      <text class="last-message">{{item.lastMessage || '暂无消息'}}</text>
+      <view class="unread-badge" wx:if="{{item.unreadCount > 0}}">
+        <text>{{item.unreadCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && sessions.length === 0}}">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无咨询记录</text>
+    <text class="empty-hint">在设备详情页点击"我要咨询"开始聊天</text>
+  </view>
+</view>

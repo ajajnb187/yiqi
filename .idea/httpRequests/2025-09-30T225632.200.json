@@ -1,0 +1,12 @@
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "total": 0,
+    "records": [],
+    "current": 1,
+    "size": 2,
+    "pages": 0
+  },
+  "timestamp": 1759244192009
+}

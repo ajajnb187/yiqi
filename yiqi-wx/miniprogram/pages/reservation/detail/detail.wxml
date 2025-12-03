@@ -1,0 +1,63 @@
+<view class="reservation-detail-container" wx:if="{{reservation}}">
+  <view class="card">
+    <view class="status-badge status-{{reservation.status}}">
+      {{reservation.status === 'PENDING' ? '待审核' : 
+        reservation.status === 'APPROVED' ? '已通过' : 
+        reservation.status === 'IN_PROGRESS' ? '使用中' : 
+        reservation.status === 'COMPLETED' ? '已完成' : 
+        reservation.status === 'CANCELLED' ? '已取消' :
+        reservation.status === 'REJECTED' ? '已拒绝' :
+        reservation.status === 'OVERTIME' ? '已超时' : '未知状态'}}
+    </view>
+    
+    <text class="equipment-name">{{reservation.equipmentName}}</text>
+    
+    <view class="info-list">
+      <view class="info-item">
+        <text class="label">预约时间</text>
+        <text class="value">{{reservation.startTime}} - {{reservation.endTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">时长</text>
+        <text class="value">{{reservation.duration}}小时</text>
+      </view>
+      <view class="info-item">
+        <text class="label">使用目的</text>
+        <text class="value">{{reservation.purpose}}</text>
+      </view>
+      <view class="info-item" wx:if="{{reservation.approveOpinion}}">
+        <text class="label">审核意见</text>
+        <text class="value">{{reservation.approveOpinion}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已通过状态 -->
+  <view wx:if="{{reservation.status === 'APPROVED'}}">
+    <!-- 时间状态提示 -->
+    <view class="time-status-hint" wx:if="{{timeStatus}}">
+      <text class="{{canStart ? 'can-start' : 'cannot-start'}}">{{timeStatus}}</text>
+    </view>
+    
+    <view class="action-bar">
+      <button class="btn-cancel" bindtap="onCancel">取消预约</button>
+      <button 
+        class="btn-start {{canStart ? '' : 'btn-disabled'}}" 
+        bindtap="onStart" 
+        disabled="{{!canStart}}"
+      >
+        开始使用
+      </button>
+    </view>
+  </view>
+
+  <!-- 待审核状态 -->
+  <view class="action-bar" wx:if="{{reservation.status === 'PENDING'}}">
+    <button class="btn-cancel" bindtap="onCancel">取消预约</button>
+  </view>
+  
+  <!-- 使用中状态 -->
+  <view class="action-bar" wx:if="{{reservation.status === 'IN_PROGRESS'}}">
+    <button class="btn-finish" bindtap="onFinish">结束使用</button>
+  </view>
+</view>

@@ -1,0 +1,605 @@
+.equipment-detail-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.content {
+  height: calc(100vh - 120rpx);
+}
+
+/* 图片区域 */
+.image-section {
+  position: relative;
+  width: 100%;
+  height: 500rpx;
+  background-color: #f0f0f0;
+}
+
+.equipment-image {
+  width: 100%;
+  height: 100%;
+}
+
+.equipment-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.favorite-icon {
+  font-size: 44rpx;
+}
+
+/* 信息区域 */
+.info-section {
+  margin: 20rpx 30rpx;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.equipment-title {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 20rpx;
+  line-height: 1.4;
+}
+
+.equipment-subtitle {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+/* 数据统计 */
+.equipment-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 24rpx 0;
+  margin: 24rpx 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f9fafb 100%);
+  border-radius: 16rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 60rpx;
+  background: #e4e7ed;
+}
+
+.stat-icon {
+  font-size: 48rpx;
+  line-height: 1;
+  margin-bottom: 4rpx;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1;
+}
+
+/* 统计项特殊颜色 */
+.stat-view .stat-value {
+  color: #1890ff;
+}
+
+.stat-reserve .stat-value {
+  color: #52c41a;
+}
+
+.stat-rating .stat-value {
+  color: #faad14;
+}
+
+/* 信息列表 */
+.info-list {
+  margin-top: 24rpx;
+}
+
+.status-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.status-AVAILABLE {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.status-IN_USE {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.status-MAINTENANCE {
+  background: #fff7e6;
+  color: #fa8c16;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.info-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+  text-align: right;
+  font-weight: 500;
+}
+
+.value.link {
+  color: #1890ff;
+  text-decoration: underline;
+}
+
+/* 收费标准 */
+.fee-section {
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.fee-section.free {
+  text-align: center;
+}
+
+.fee-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin-top: 16rpx;
+  background: linear-gradient(135deg, #fff7e6 0%, #fff9f0 100%);
+  border-radius: 12rpx;
+  border-left: 4rpx solid #faad14;
+  opacity: 0.6;
+  transition: all 0.3s;
+}
+
+/* 当前用户适用的收费标准高亮 */
+.fee-item.current-user {
+  opacity: 1;
+  background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+  border-left: 4rpx solid #1890ff;
+  box-shadow: 0 2rpx 8rpx rgba(24, 144, 255, 0.2);
+}
+
+.fee-type {
+  font-size: 28rpx;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.current-tag {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  background: #1890ff;
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+  margin-left: 8rpx;
+}
+
+.fee-type::before {
+  content: '👥';
+  font-size: 28rpx;
+}
+
+.fee-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fa8c16;
+}
+
+.fee-free {
+  font-size: 32rpx;
+  color: #52c41a;
+  font-weight: 600;
+  padding: 24rpx 0;
+}
+
+/* 描述和须知 */
+.description-section,
+.usage-section {
+  margin: 20rpx 30rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  line-height: 1.4;
+}
+
+.description-text,
+.usage-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  background: #fafafa;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #1890ff;
+}
+
+/* 咨询区域 */
+.consultation-section {
+  margin: 20rpx 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.consult-btn {
+  font-size: 26rpx;
+  color: #1890ff;
+  padding: 10rpx 24rpx;
+  background: #e6f7ff;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.consult-btn::before {
+  content: '💬';
+  font-size: 24rpx;
+}
+
+.consultation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.consultation-item {
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.question,
+.answer {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.q-tag,
+.a-tag {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.q-tag {
+  background: #1890ff;
+}
+
+.a-tag {
+  background: #52c41a;
+}
+
+.q-content,
+.a-content {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.time {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  text-align: right;
+}
+
+.empty-consultation {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* 底部操作栏 */
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.05);
+  z-index: 999;
+}
+
+.price-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.price-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ff4d4f;
+}
+
+.reserve-btn {
+  width: 240rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reserve-btn::after {
+  border: none;
+}
+
+.reserve-btn:disabled {
+  background: #ccc;
+  color: #fff;
+}
+
+/* 预约弹窗 */
+.reservation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 9999;
+}
+
+.modal-content {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  padding: 0 8rpx;
+}
+
+.modal-body {
+  flex: 1;
+  padding: 32rpx;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.picker-value {
+  padding: 24rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+picker[disabled] .picker-value {
+  background: #f5f5f5;
+  color: #ccc;
+}
+
+.picker-value:empty::before {
+  content: attr(placeholder);
+  color: #999;
+}
+
+.textarea-input {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 24rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.fee-tip {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #fff7e6 0%, #fff9f0 100%);
+  border-radius: 12rpx;
+  border-left: 4rpx solid #faad14;
+  margin-top: 32rpx;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: #fa8c16;
+  font-weight: 500;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 24rpx 32rpx;
+  gap: 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+  background: #fff;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-cancel {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+  font-weight: 500;
+}

@@ -1,0 +1,15 @@
+<view class="chat-detail-container">
+  <scroll-view scroll-y class="message-list">
+    <view class="message-item {{item.senderId === userId ? 'mine' : 'other'}}" wx:for="{{messages}}" wx:key="id">
+      <view class="message-bubble">
+        <text class="message-content">{{item.content}}</text>
+      </view>
+      <text class="message-time">{{item.sendTime}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="message-input" value="{{inputContent}}" bindinput="onInputChange" placeholder="输入消息..." />
+    <button class="send-btn" bindtap="onSend">发送</button>
+  </view>
+</view>

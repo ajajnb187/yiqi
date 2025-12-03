@@ -1,0 +1,25 @@
+{
+  "code": 200,
+  "message": "登录成功",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "password": null,
+    "realName": "系统管理员",
+    "phone": "13800138000",
+    "email": "admin@wzxy.edu.cn",
+    "avatar": null,
+    "identityType": "TEACHER",
+    "college": null,
+    "department": null,
+    "studentId": null,
+    "researchField": null,
+    "status": 1,
+    "isVerified": 1,
+    "createTime": "2025-09-30T16:04:12",
+    "updateTime": "2025-09-30T16:36:03",
+    "lastLoginTime": "2025-10-01T00:40:03.488373",
+    "role": "admin"
+  },
+  "timestamp": 1759250403531
+}

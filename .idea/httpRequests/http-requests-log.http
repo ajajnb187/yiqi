@@ -1,0 +1,87 @@
+POST http://localhost:8080/api/user/login?username=admin&password=123456&Content-Type: application/x-www-form-urlencoded=
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T004003.200.json
+
+###
+
+POST http://localhost:8080/api/user/login?username=admin&password=123456&Content-Type: application/x-www-form-urlencoded=
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T003740.200.json
+
+###
+
+POST http://localhost:8080/api/user/login?username=admin&password=123456Content-Type: application/x-www-form-urlencoded
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T003351.200.json
+
+###
+
+POST http://localhost:8080/api/user/login?username=admin&password=123456Content-Type: application/x-www-form-urlencoded
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T003341.200.json
+
+###
+
+POST http://localhost:8080/api/user/login?username=admin&password=admin123Content-Type: application/x-www-form-urlencoded
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T003316.200.json
+
+###
+
+POST http://localhost:8080/api/user/login?username=admin&password=123456Content-Type: application/x-www-form-urlencoded
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-10-01T003305.200.json
+
+###
+
+GET http://localhost:8080/api/equipment/page?current=1&size=2&keyword=lr3iuJ1h&categoryId=40&status=IBRnUuOW&college=fDRCfjD6
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-30T225632.200.json
+
+###
+
+GET http://localhost:8080/api/equipment/page?current=58&size=44&keyword=2id2Lhnp&categoryId=56&status=shSeMVGX&college=L7aJICfV
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-30T225611.200.json
+
+###
+
+GET http://localhost:8080/api/equipment/page?current=31&size=27&keyword=q8cXlEvg&categoryId=78&status=_SB0IWVn&college=zwTJCoxq
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.2
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-30T225554.200.json
+
+###
+

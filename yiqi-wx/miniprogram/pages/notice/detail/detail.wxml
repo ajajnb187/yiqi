@@ -1,0 +1,7 @@
+<view class="notice-detail-container" wx:if="{{notice}}">
+  <view class="card">
+    <text class="notice-title">{{notice.title}}</text>
+    <text class="notice-time">{{notice.publishTime}}</text>
+    <view class="notice-content">{{notice.content}}</view>
+  </view>
+</view>

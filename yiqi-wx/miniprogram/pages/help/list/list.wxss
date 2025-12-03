@@ -1,0 +1,9 @@
+.help-list-container { min-height: 100vh; background: #f5f5f5; }
+.search-box { background: #fff; padding: 20rpx 30rpx; display: flex; gap: 20rpx; }
+.search-input { flex: 1; height: 70rpx; background: #f5f5f5; border-radius: 35rpx; padding: 0 30rpx; }
+.search-btn { width: 140rpx; height: 70rpx; background: #1890ff; color: #fff; border-radius: 35rpx; font-size: 28rpx; border: none; }
+.search-btn::after { border: none; }
+.help-item { background: #fff; padding: 24rpx 30rpx; margin-top: 20rpx; }
+.help-title { display: block; font-size: 30rpx; font-weight: 600; color: #333; margin-bottom: 8rpx; }
+.help-category { font-size: 24rpx; color: #999; }
+.empty-state { text-align: center; padding: 120rpx 0; color: #999; }

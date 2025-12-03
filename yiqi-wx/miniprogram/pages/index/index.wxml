@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="search" bindtap="onSearch">
+    <text class="search-icon">🔍</text>
+    <text class="search-text">搜索设备</text>
+  </view>
+  <view class="menu">
+    <view class="menu-item" bindtap="goToEquipmentList">
+      <view class="menu-icon blue">🔬</view>
+      <text>设备列表</text>
+    </view>
+    <view class="menu-item" bindtap="goToReservationList">
+      <view class="menu-icon green">📅</view>
+      <text>我的预约</text>
+    </view>
+    <view class="menu-item" bindtap="goToTrainingList">
+      <view class="menu-icon orange">🎓</view>
+      <text>培训活动</text>
+    </view>
+    <view class="menu-item" bindtap="goToNoticeList">
+      <view class="menu-icon red">📢</view>
+      <text>通知公告</text>
+    </view>
+  </view>
+  <scroll-view scroll-y class="main">
+    <view class="block">
+      <view class="title">
+        <text>热门设备</text>
+        <text class="more" bindtap="goToEquipmentList">更多 </text>
+      </view>
+      <view class="list">
+        <view class="item" wx:for="{{equipments}}" wx:key="id" bindtap="goToEquipmentDetail" data-id="{{item.id}}">
+          <image class="item-img" src="{{item.imageUrl || '/images/default.png'}}" mode="aspectFill" />
+          <view class="item-info">
+            <text class="item-name">{{item.equipmentName}}</text>
+            <text class="item-desc">{{item.model || '暂无型号'}}</text>
+            <view class="item-tags">
+              <text class="tag {{item.status === 'AVAILABLE' ? 'tag-green' : 'tag-gray'}}">{{item.status === 'AVAILABLE' ? '可用' : '维护'}}</text>
+              <text class="item-location">{{item.location || '待定'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="block" wx:if="{{notices.length > 0}}">
+      <view class="title">
+        <text>最新通知</text>
+        <text class="more" bindtap="goToNoticeList">更多 </text>
+      </view>
+      <view class="notice-list">
+        <view class="notice-item" wx:for="{{notices}}" wx:key="id" bindtap="goToNoticeDetail" data-id="{{item.id}}">
+          <text class="notice-title">{{item.title}}</text>
+          <text class="notice-date">{{item.publishTime}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- AI智能助手悬浮球 -->
+<ai-assistant></ai-assistant>

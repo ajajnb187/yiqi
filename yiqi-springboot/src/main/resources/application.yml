@@ -1,0 +1,152 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: wzxy-equipment-platform
+  
+  # Redis 配置（用于Sa-Token持久化）
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 10s
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+  
+  # 数据源配置
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/wzxy_equipment?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        reset-enable: false
+        login-username: admin
+        login-password: admin
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 20MB
+  
+  # Jackson配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+  
+  # Spring AI Alibaba 配置
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:sk-97d018d47fe6441a9a16d8c0989d9aee}
+      chat:
+        options:
+          model: qwen-max
+          temperature: 0.7
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    # 日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰转换
+    map-underscore-to-camel-case: true
+    # 默认枚举处理
+    default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+  global-config:
+    db-config:
+      # 主键类型
+      id-type: auto
+      # 逻辑删除
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  # mapper xml 文件地址
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类地址
+  type-aliases-package: org.example.yiqispringboot.entity
+
+# 日志配置
+logging:
+  level:
+    root: info
+    org.example.yiqispringboot: debug
+    com.baomidou.mybatisplus: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+
+# Sa-Token 配置
+sa-token:
+  # token名称（同时也是cookie名称）
+  token-name: satoken
+  # token有效期，单位秒，7天
+  timeout: 604800
+  # token临时有效期（指定时间内无操作就视为token过期），单位秒
+  active-timeout: -1
+  # 是否允许同一账号并发登录（为false时新登录挤掉旧登录）
+  is-concurrent: true
+  # 在多人登录同一账号时，是否共用一个token（为false时每次登录新建一个token）
+  is-share: false
+  # token风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: false
+
+# 自定义配置
+app:
+  # 文件上传配置
+  upload:
+    # 上传到前端项目的public/images目录（绝对路径，前端直接访问）
+    location: d:/桌面/wzxy-yiqi/yiqi-qian/public/images
+    url-prefix: /images/
+  
+  # 系统配置
+  system:
+    name: 梧州学院大型仪器设备共享平台
+    version: 1.0.0
+  
+  # AI 配置（自定义配置，非Spring AI配置）
+  ai:
+    enabled: true
+    model: qwen-max
+    temperature: 0.7
+
+
+
+
+
+

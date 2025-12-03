@@ -1,0 +1,18 @@
+<view class="my-enrollments-container">
+  <view class="enrollment-item" wx:for="{{enrollments}}" wx:key="id" data-id="{{item.trainingId}}" bindtap="goToDetail">
+    <image wx:if="{{item.imageUrl}}" class="enrollment-image" src="{{item.imageUrl}}" mode="aspectFill" />
+    <view wx:else class="enrollment-image-placeholder">📚</view>
+    <view class="enrollment-info">
+      <text class="training-title">{{item.trainingTitle}}</text>
+      <text class="enrollment-status status-{{item.status}}">
+        {{item.status === 'PENDING' ? '待审核' : item.status === 'APPROVED' ? '已通过' : '已拒绝'}}
+      </text>
+      <view class="training-time">
+        <text>🕐 {{item.trainingStartTime}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:if="{{enrollments.length === 0}}">
+    <text>暂无报名记录</text>
+  </view>
+</view>

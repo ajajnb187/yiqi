@@ -1,0 +1,18 @@
+<view class="favorite-list-container">
+  <view class="favorite-item" wx:for="{{favorites}}" wx:key="id">
+    <view class="item-content" data-id="{{item.equipmentId}}" bindtap="goToDetail">
+      <image wx:if="{{item.imageUrl}}" class="equipment-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="equipment-img-placeholder">🔬</view>
+      <view class="equipment-info">
+        <text class="equipment-name">{{item.equipmentName}}</text>
+        <text class="equipment-model">{{item.model}}</text>
+      </view>
+    </view>
+    <text class="remove-btn" catchtap="onRemove" data-id="{{item.equipmentId}}">取消</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{favorites.length === 0}}">
+    <text class="empty-icon">❤️</text>
+    <text class="empty-text">暂无收藏</text>
+  </view>
+</view>

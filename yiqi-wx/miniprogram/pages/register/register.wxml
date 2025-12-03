@@ -1,0 +1,120 @@
+<view class="register-container">
+  <view class="register-content">
+    <!-- 顶部标题区域 -->
+    <view class="header-section">
+      <view class="logo-box">
+        <view class="logo-circle">
+          <text class="logo-icon">注</text>
+        </view>
+      </view>
+      <view class="title-box">
+        <text class="main-title">创建账号</text>
+        <text class="sub-title">梧州学院大型仪器共享平台</text>
+      </view>
+    </view>
+
+    <!-- 注册表单 -->
+    <scroll-view scroll-y class="form-scroll">
+      <view class="form-container">
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">👤</text>
+            <input 
+              class="form-input" 
+              type="text" 
+              placeholder="用户名（至少3个字符）" 
+              placeholder-class="input-placeholder"
+              value="{{username}}"
+              data-field="username"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">📝</text>
+            <input 
+              class="form-input" 
+              type="text" 
+              placeholder="真实姓名" 
+              placeholder-class="input-placeholder"
+              value="{{realName}}"
+              data-field="realName"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">🔒</text>
+            <input 
+              class="form-input" 
+              type="password" 
+              placeholder="密码（至少6个字符）" 
+              placeholder-class="input-placeholder"
+              value="{{password}}"
+              data-field="password"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">🔑</text>
+            <input 
+              class="form-input" 
+              type="password" 
+              placeholder="确认密码" 
+              placeholder-class="input-placeholder"
+              value="{{confirmPassword}}"
+              data-field="confirmPassword"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">📧</text>
+            <input 
+              class="form-input" 
+              type="text" 
+              placeholder="邮箱（选填）" 
+              placeholder-class="input-placeholder"
+              value="{{email}}"
+              data-field="email"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="input-wrapper">
+            <text class="input-icon">📱</text>
+            <input 
+              class="form-input" 
+              type="number" 
+              placeholder="手机号（选填）" 
+              placeholder-class="input-placeholder"
+              value="{{phone}}"
+              data-field="phone"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <button 
+          class="submit-btn" 
+          bindtap="handleRegister"
+          loading="{{loading}}"
+          disabled="{{loading}}"
+        >
+          {{loading ? '注册中...' : '立即注册'}}
+        </button>
+      </view>
+    </scroll-view>
+  </view>
+</view>

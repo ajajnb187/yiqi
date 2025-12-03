@@ -1,0 +1,16 @@
+<view class="chat-list-container">
+  <view class="session-item" wx:for="{{sessions}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+    <view class="session-info">
+      <text class="session-title">客服</text>
+      <text class="last-message">{{item.lastMessage}}</text>
+    </view>
+    <view class="session-meta">
+      <text class="session-time">{{item.lastMessageTime}}</text>
+      <text class="unread-badge" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{sessions.length === 0}}">
+    <text class="empty-text">暂无会话</text>
+  </view>
+</view>

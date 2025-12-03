@@ -1,0 +1,287 @@
+// 梧州学院大型仪器设备共享平台 - 全局样式
+
+@use './variables' as *;
+@use './mixins' as *;
+
+// ============================================
+// 全局重置
+// ============================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: $font-base;
+  line-height: $line-height-normal;
+  color: $text-primary;
+  background-color: $bg-secondary;
+  overflow-x: hidden;
+}
+
+// ============================================
+// 全局链接
+// ============================================
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $primary-light;
+  }
+}
+
+// ============================================
+// 全局滚动条
+// ============================================
+
+* {
+  @include custom-scrollbar;
+}
+
+// ============================================
+// 公共容器
+// ============================================
+
+.container {
+  @include container;
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 $spacing-lg;
+}
+
+// ============================================
+// 公共间距类
+// ============================================
+
+.mt-xs { margin-top: $spacing-xs; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.mb-xs { margin-bottom: $spacing-xs; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+.pt-xs { padding-top: $spacing-xs; }
+.pt-sm { padding-top: $spacing-sm; }
+.pt-md { padding-top: $spacing-md; }
+.pt-lg { padding-top: $spacing-lg; }
+.pt-xl { padding-top: $spacing-xl; }
+
+.pb-xs { padding-bottom: $spacing-xs; }
+.pb-sm { padding-bottom: $spacing-sm; }
+.pb-md { padding-bottom: $spacing-md; }
+.pb-lg { padding-bottom: $spacing-lg; }
+.pb-xl { padding-bottom: $spacing-xl; }
+
+// ============================================
+// 公共文字类
+// ============================================
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-xs { font-size: $font-xs; }
+.text-sm { font-size: $font-sm; }
+.text-base { font-size: $font-base; }
+.text-lg { font-size: $font-lg; }
+.text-xl { font-size: $font-xl; }
+.text-2xl { font-size: $font-2xl; }
+.text-3xl { font-size: $font-3xl; }
+
+.text-primary { color: $text-primary; }
+.text-secondary { color: $text-secondary; }
+.text-tertiary { color: $text-tertiary; }
+.text-muted { color: $text-muted; }
+.text-white { color: $text-white; }
+
+.font-light { font-weight: $font-light; }
+.font-normal { font-weight: $font-normal; }
+.font-medium { font-weight: $font-medium; }
+.font-semibold { font-weight: $font-semibold; }
+.font-bold { font-weight: $font-bold; }
+
+// ============================================
+// 公共卡片
+// ============================================
+
+.card {
+  @include card-base;
+  padding: $spacing-lg;
+}
+
+.card-hover {
+  @include card-base;
+  @include card-hover;
+  padding: $spacing-lg;
+  cursor: pointer;
+}
+
+.card-bordered {
+  @include card-bordered;
+  padding: $spacing-lg;
+}
+
+// ============================================
+// 公共按钮
+// ============================================
+
+.btn {
+  @include button-base;
+}
+
+.btn-primary {
+  @include button-primary;
+}
+
+.btn-secondary {
+  @include button-base;
+  background: $gray-100;
+  color: $text-primary;
+  
+  &:hover:not(:disabled) {
+    background: $gray-200;
+  }
+}
+
+// ============================================
+// 公共标签
+// ============================================
+
+.badge {
+  @include badge-base;
+}
+
+.badge-primary {
+  background: rgba(26, 86, 219, 0.1);
+  color: $primary-color;
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: $success-color;
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: $warning-color;
+}
+
+.badge-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: $danger-color;
+}
+
+// ============================================
+// 公共动画
+// ============================================
+
+.fade-in {
+  @include fade-in;
+}
+
+.slide-in-up {
+  @include slide-in-up;
+}
+
+// ============================================
+// 工具类
+// ============================================
+
+.flex { display: flex; }
+.flex-center { @include flex-center; }
+.flex-between { @include flex-between; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-column { flex-direction: column; }
+
+.hidden { display: none; }
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.rounded-sm { border-radius: $radius-sm; }
+.rounded-md { border-radius: $radius-md; }
+.rounded-lg { border-radius: $radius-lg; }
+.rounded-xl { border-radius: $radius-xl; }
+.rounded-full { border-radius: $radius-full; }
+
+.shadow-sm { box-shadow: $shadow-sm; }
+.shadow-md { box-shadow: $shadow-md; }
+.shadow-lg { box-shadow: $shadow-lg; }
+.shadow-xl { box-shadow: $shadow-xl; }
+
+// ============================================
+// Element Plus 全局样式覆盖
+// ============================================
+
+.el-button {
+  border-radius: $radius-md;
+  font-weight: $font-medium;
+  transition: all $transition-base;
+}
+
+.el-card {
+  border-radius: $radius-lg;
+  border: 1px solid $gray-200;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+  
+  &.is-hover-shadow:hover {
+    box-shadow: $shadow-hover;
+  }
+}
+
+.el-input__wrapper {
+  border-radius: $radius-md;
+  box-shadow: none;
+  border: 1px solid $gray-300;
+  transition: all $transition-base;
+  
+  &:hover {
+    border-color: $primary-light;
+  }
+  
+  &.is-focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+  }
+}
+
+.el-tag {
+  border-radius: $radius-full;
+  font-weight: $font-medium;
+}
+
+.el-pagination {
+  .el-pager li {
+    border-radius: $radius-md;
+    
+    &.is-active {
+      background: $primary-gradient;
+    }
+  }
+}

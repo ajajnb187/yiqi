@@ -1,0 +1,117 @@
+<view class="training-detail-container" wx:if="{{training}}">
+  <!-- 培训图片 -->
+  <view class="training-banner">
+    <image wx:if="{{training.imageUrl}}" class="banner-image" src="{{training.imageUrl}}" mode="aspectFill" />
+    <view wx:else class="banner-image-placeholder">📚</view>
+  </view>
+  
+  <!-- 培训信息卡片 -->
+  <view class="card">
+    <!-- 状态标签 -->
+    <view class="status-container">
+      <view class="status-badge status-{{training.status}}">
+        {{training.status === 'UPCOMING' ? '即将开始' : 
+          training.status === 'ONGOING' ? '进行中' : 
+          training.status === 'COMPLETED' ? '已结束' : 
+          training.status === 'CANCELLED' ? '已取消' : '未知状态'}}
+      </view>
+      <view class="level-badge level-{{training.level}}" wx:if="{{training.level}}">
+        {{training.level === 'BEGINNER' ? '初级' : 
+          training.level === 'INTERMEDIATE' ? '中级' : 
+          training.level === 'ADVANCED' ? '高级' : ''}}
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <text class="training-title">{{training.title}}</text>
+    
+    <!-- 基本信息 -->
+    <view class="info-list">
+      <view class="info-item">
+        <view class="icon">📅</view>
+        <view class="info-content">
+          <text class="label">培训日期</text>
+          <text class="value">{{training.trainingDate}}</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="icon">⏰</view>
+        <view class="info-content">
+          <text class="label">培训时间</text>
+          <text class="value">{{training.startTime && training.endTime ? training.startTime + ' - ' + training.endTime : '未设置'}}</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="icon">📍</view>
+        <view class="info-content">
+          <text class="label">培训地点</text>
+          <text class="value">{{training.location}}</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="icon">👨‍🏫</view>
+        <view class="info-content">
+          <text class="label">培训讲师</text>
+          <text class="value">{{training.trainer}}</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="icon">👥</view>
+        <view class="info-content">
+          <text class="label">报名情况</text>
+          <text class="value">{{training.enrolledCount}}/{{training.capacity}}人</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 培训内容 -->
+    <view class="content-section" wx:if="{{training.content}}">
+      <text class="section-title">📝 培训内容</text>
+      <text class="section-content">{{training.content}}</text>
+    </view>
+
+    <!-- 培训要求 -->
+    <view class="content-section" wx:if="{{training.requirements}}">
+      <text class="section-title">✅ 培训要求</text>
+      <text class="section-content">{{training.requirements}}</text>
+    </view>
+  </view>
+
+  <!-- 报名状态信息卡片 -->
+  <view class="enrollment-status-card" wx:if="{{enrollmentStatus && enrollmentStatus !== 'CANCELLED'}}">
+    <view class="status-icon">{{enrollmentStatus === 'ENROLLED' ? '✓' : enrollmentStatus === 'APPROVED' ? '✓' : enrollmentStatus === 'PASSED' ? '🎉' : enrollmentStatus === 'ATTENDED' ? '✓' : enrollmentStatus === 'FAILED' ? '✗' : enrollmentStatus === 'APPROVED_LEAVE' ? '📋' : '✓'}}</view>
+    <view class="status-info">
+      <text class="status-title">状态</text>
+      <text class="status-text status-{{enrollmentStatus}}">
+        {{enrollmentStatus === 'ENROLLED' ? '✅ 已报名' : 
+          enrollmentStatus === 'APPROVED' ? '✅ 已审核通过' : 
+          enrollmentStatus === 'ATTENDED' ? '✅ 已参加培训' : 
+          enrollmentStatus === 'PASSED' ? '🎉 已通过培训' : 
+          enrollmentStatus === 'FAILED' ? '❌ 未通过培训' : 
+          enrollmentStatus === 'APPROVED_LEAVE' ? '📋 已请假' : '已报名'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 状态提示 -->
+  <view class="status-hint" wx:if="{{statusMessage && !enrolled}}">
+    <text class="{{canEnroll ? 'hint-success' : 'hint-warning'}}">{{statusMessage}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button 
+      class="enroll-btn {{enrolled && enrollmentStatus === 'ENROLLED' ? 'enrolled' : ''}} {{!canEnroll ? 'disabled' : ''}}" 
+      bindtap="onEnroll"
+      disabled="{{!canEnroll}}"
+    >
+      {{enrollmentStatus === 'ENROLLED' || enrollmentStatus === 'APPROVED' ? '取消报名' : 
+        enrollmentStatus === 'ATTENDED' ? '已参加' : 
+        enrollmentStatus === 'PASSED' ? '已通过' : 
+        enrollmentStatus === 'FAILED' ? '未通过' : 
+        enrollmentStatus === 'APPROVED_LEAVE' ? '已请假' : 
+        enrollmentStatus === 'CANCELLED' ? '立即报名' :
+        canEnroll ? '立即报名' : statusMessage}}
+    </button>
+  </view>
+</view>

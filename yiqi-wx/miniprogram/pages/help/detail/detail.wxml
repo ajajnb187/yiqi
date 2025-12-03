@@ -1,0 +1,7 @@
+<view class="help-detail-container" wx:if="{{document}}">
+  <view class="card">
+    <text class="doc-title">{{document.title}}</text>
+    <text class="doc-category">{{document.docType}}</text>
+    <view class="doc-content">{{document.content}}</view>
+  </view>
+</view>

@@ -1,0 +1,110 @@
+.reservation-detail-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx 30rpx;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.status-PENDING { background: #fff7e6; color: #fa8c16; }
+.status-APPROVED { background: #e6f7ff; color: #1890ff; }
+.status-IN_PROGRESS { background: #f6ffed; color: #52c41a; }
+.status-IN_USE { background: #f6ffed; color: #52c41a; }
+.status-COMPLETED { background: #f0f0f0; color: #999; }
+.status-CANCELLED { background: #fff2f0; color: #ff4d4f; }
+.status-REJECTED { background: #fff2f0; color: #ff4d4f; }
+.status-OVERTIME { background: #fff1f0; color: #cf1322; }
+.status-EARLY_FINISH { background: #e8f4f8; color: #0958d9; }
+
+.equipment-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 32rpx;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background: #ffffff;
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-cancel, .btn-start, .btn-finish {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-cancel { background: #ffffff; color: #ff4d4f; border: 1rpx solid #ff4d4f; }
+.btn-start { background: #1890ff; color: #ffffff; }
+.btn-finish { background: #52c41a; color: #ffffff; }
+
+.btn-cancel::after, .btn-start::after, .btn-finish::after { border: none; }
+
+/* 时间状态提示 */
+.time-status-hint {
+  margin: 20rpx 30rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.can-start {
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.cannot-start {
+  color: #ff4d4f;
+}
+
+/* 禁用按钮样式 */
+.btn-disabled {
+  background: #d9d9d9 !important;
+  color: #ffffff !important;
+  opacity: 0.6;
+}
+
+button[disabled] {
+  background: #d9d9d9 !important;
+  color: #ffffff !important;
+  opacity: 0.6;
+}

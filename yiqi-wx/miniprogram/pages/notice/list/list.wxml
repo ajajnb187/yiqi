@@ -1,0 +1,9 @@
+<view class="notice-list-container">
+  <view class="notice-item" wx:for="{{notices}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+    <view class="notice-header">
+      <text class="notice-title">{{item.title}}</text>
+      <text class="notice-badge" wx:if="{{item.isTop}}">置顶</text>
+    </view>
+    <text class="notice-time">{{item.publishTime}}</text>
+  </view>
+</view>

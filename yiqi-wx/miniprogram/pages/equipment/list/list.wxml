@@ -1,0 +1,73 @@
+<view class="equipment-list-container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索设备名称" 
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <scroll-view scroll-x class="category-scroll">
+    <view class="category-list">
+      <view 
+        class="category-tag {{currentCategory === item.id ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCategoryChange"
+      >
+        {{item.categoryName}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 设备列表 -->
+  <view class="equipment-content">
+    <view 
+      class="equipment-item" 
+      wx:for="{{equipments}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <image wx:if="{{item.imageUrl}}" class="equipment-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view wx:else class="equipment-img-placeholder">🔬</view>
+      <view class="equipment-detail">
+        <text class="equipment-name">{{item.equipmentName}}</text>
+        <text class="equipment-model">型号: {{item.model}}</text>
+        <text class="equipment-location">位置: {{item.location}}</text>
+        <view class="equipment-bottom">
+          <text class="equipment-status status-{{item.status}}">
+            {{item.status === 'AVAILABLE' ? '可预约' : item.status === 'IN_USE' ? '使用中' : '维护中'}}
+          </text>
+          <text class="equipment-price" wx:if="{{item.chargeStandard}}">¥{{item.chargeStandard}}/小时</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && equipments.length === 0}}">
+      <text class="empty-text">暂无设备</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 已加载全部 -->
+    <view class="no-more" wx:if="{{!loading && finished && equipments.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>
+
+<!-- AI智能助手悬浮球 -->
+<ai-assistant></ai-assistant>

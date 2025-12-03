@@ -1,0 +1,60 @@
+<view class="login-container">
+  <view class="login-content">
+    <!-- 顶部Logo区域 -->
+    <view class="header-section">
+      <view class="logo-box">
+        <view class="logo-circle">
+          <text class="logo-icon">仪</text>
+        </view>
+      </view>
+      <view class="title-box">
+        <text class="main-title">梧州学院</text>
+        <text class="sub-title">大型仪器共享平台</text>
+      </view>
+    </view>
+
+    <!-- 登录表单 -->
+    <view class="form-container">
+      <view class="form-item">
+        <view class="input-wrapper">
+          <text class="input-icon">👤</text>
+          <input 
+            class="form-input" 
+            type="text" 
+            placeholder="请输入用户名" 
+            placeholder-class="input-placeholder"
+            value="{{username}}"
+            bindinput="onUsernameInput"
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="input-wrapper">
+          <text class="input-icon">🔒</text>
+          <input 
+            class="form-input" 
+            type="password" 
+            placeholder="请输入密码" 
+            placeholder-class="input-placeholder"
+            value="{{password}}"
+            bindinput="onPasswordInput"
+          />
+        </view>
+      </view>
+
+      <button 
+        class="submit-btn" 
+        bindtap="handleLogin"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        {{loading ? '登录中...' : '登录'}}
+      </button>
+
+      <view class="footer-actions">
+        <text class="link-text" bindtap="goToRegister">还没有账号？立即注册</text>
+      </view>
+    </view>
+  </view>
+</view>

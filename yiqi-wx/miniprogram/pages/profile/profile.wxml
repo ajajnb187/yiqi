@@ -1,0 +1,73 @@
+<view class="profile-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card" wx:if="{{userInfo}}">
+    <view class="user-header">
+      <view class="avatar-section">
+        <text class="avatar-placeholder">{{userInfo.realName ? userInfo.realName.charAt(0) : '用'}}</text>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.realName || userInfo.username}}</text>
+        <text class="user-type">{{userInfo.userCategory}} · {{userInfo.identityTypeName}}</text>
+      </view>
+      <text class="edit-btn" bindtap="goToEdit">编辑</text>
+    </view>
+    
+    <view class="user-details">
+      <view class="detail-item">
+        <text class="detail-label">用户名</text>
+        <text class="detail-value">{{userInfo.username}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{userInfo.email}}">
+        <text class="detail-label">邮箱</text>
+        <text class="detail-value">{{userInfo.email}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{userInfo.phone}}">
+        <text class="detail-label">手机</text>
+        <text class="detail-value">{{userInfo.phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录状态 -->
+  <view class="login-prompt" wx:else>
+    <text class="prompt-icon">👤</text>
+    <text class="prompt-text">您还未登录</text>
+    <button class="login-btn" bindtap="goToLogin">立即登录</button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view 
+      class="menu-item" 
+      wx:for="{{menuList}}" 
+      wx:key="title"
+      data-url="{{item.url}}"
+      bindtap="onMenuClick"
+    >
+      <view class="menu-left">
+        <text class="menu-icon">{{item.icon}}</text>
+        <text class="menu-title">{{item.title}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-section" wx:if="{{userInfo}}">
+    <view class="menu-item" bindtap="goToPassword">
+      <view class="menu-left">
+        <text class="menu-icon">🔒</text>
+        <text class="menu-title">修改密码</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>
+
+<!-- AI智能助手悬浮球 -->
+<ai-assistant></ai-assistant>

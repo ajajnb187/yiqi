@@ -1,0 +1,15 @@
+<view class="help-list-container">
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索帮助文档" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="help-item" wx:for="{{documents}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+    <text class="help-title">{{item.title}}</text>
+    <text class="help-category">{{item.docType}}</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{documents.length === 0}}">
+    <text>暂无帮助文档</text>
+  </view>
+</view>

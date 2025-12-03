@@ -1,0 +1,95 @@
+<view class="reservation-list-container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 'all' ? 'active' : ''}}" 
+      data-tab="all"
+      bindtap="onTabChange"
+    >
+      全部
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" 
+      data-tab="pending"
+      bindtap="onTabChange"
+    >
+      待审核
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'approved' ? 'active' : ''}}" 
+      data-tab="approved"
+      bindtap="onTabChange"
+    >
+      已通过
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'in_use' ? 'active' : ''}}" 
+      data-tab="in_use"
+      bindtap="onTabChange"
+    >
+      使用中
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'completed' ? 'active' : ''}}" 
+      data-tab="completed"
+      bindtap="onTabChange"
+    >
+      已完成
+    </view>
+  </view>
+
+  <!-- 预约列表 -->
+  <scroll-view scroll-y class="content">
+    <view class="reservation-list">
+      <view 
+        class="reservation-card" 
+        wx:for="{{reservations}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goToDetail"
+      >
+        <view class="card-header">
+          <text class="equipment-name">{{item.equipmentName}}</text>
+          <text class="status-tag status-{{item.status}}">
+            {{item.status === 'PENDING' ? '待审核' : 
+              item.status === 'APPROVED' ? '已通过' : 
+              item.status === 'IN_USE' ? '使用中' : 
+              item.status === 'COMPLETED' ? '已完成' : 
+              item.status === 'CANCELLED' ? '已取消' : '已拒绝'}}
+          </text>
+        </view>
+
+        <view class="card-info">
+          <view class="info-item">
+            <text class="label">预约时间</text>
+            <text class="value">{{item.startTime}} - {{item.endTime}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">预约时长</text>
+            <text class="value">{{item.duration}}小时</text>
+          </view>
+          <view class="info-item" wx:if="{{item.purpose}}">
+            <text class="label">使用目的</text>
+            <text class="value">{{item.purpose}}</text>
+          </view>
+        </view>
+
+        <view class="card-footer" wx:if="{{item.status === 'PENDING' || item.status === 'APPROVED'}}">
+          <button 
+            class="cancel-btn" 
+            catchtap="onCancel"
+            data-id="{{item.id}}"
+          >
+            取消预约
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && reservations.length === 0}}">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">暂无预约记录</text>
+    </view>
+  </scroll-view>
+</view>
